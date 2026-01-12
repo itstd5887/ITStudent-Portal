@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>تسجيل الدخول</title>
+  <style>
+    body {font-family:'Segoe UI',sans-serif; margin:0; background:#f5f7fa; color:#333;}
+    header, footer {background:#004080; color:white; text-align:center; padding:1rem;}
+    main {padding:2rem; max-width:400px; margin:auto;}
+    form {background:white; padding:1rem; border-radius:8px; box-shadow:0 2px 5px rgba(0,0,0,0.1);}
+    label {display:block; margin:0.5rem 0 0.2rem;}
+    input {width:100%; padding:0.5rem; margin-bottom:0.5rem; border:1px solid #ccc; border-radius:5px;}
+    button {background:#004080; color:white; border:none; padding:0.5rem 1rem; border-radius:5px; cursor:pointer; width:100%;}
+  </style>
+</head>
+<body>
+  <header><h1>تسجيل الدخول</h1></header>
+
+  <main>
+    <!-- نموذج تسجيل الدخول -->
+    <form id="loginForm" onsubmit="login(event)">
+      <label>اسم المستخدم (رقم الطالب)</label>
+      <input type="text" id="username" required>
+
+      <label>كلمة المرور</label>
+      <input type="password" id="password" required>
+
+      <button type="submit">دخول</button>
+    </form>
+  </main>
+
+  <footer><p>&copy; <span id="year"></span> كلية تقنية المعلومات</p></footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    function login(e){
+      e.preventDefault();
+      const id = document.getElementById("username").value;
+      const pass = document.getElementById("password").value;
+
+      // جلب بيانات الطالب من LocalStorage
+      const data = localStorage.getItem(id);
+      if(data){
+        const student = JSON.parse(data);
+        if(student.id === id && student.password === pass){
+          // إذا صحيحة → الانتقال لصفحة الملف الشخصي
+          window.location.href = "student_profile.html";
+        } else {
+          // إذا خاطئة → الرجوع للصفحة الرئيسية
+          alert("بيانات غير صحيحة ❌");
+          window.location.href = "index.html";
+        }
+      } else {
+        alert("الطالب غير موجود ❌");
+        window.location.href = "index.html";
+      }
+    }
+  </script>
+</body>
+</html>

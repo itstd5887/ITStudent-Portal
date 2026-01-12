@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>تسجيل الطالب</title>
+  <style>
+    body {font-family:'Segoe UI',sans-serif; margin:0; background:#f5f7fa; color:#333;}
+    header, footer {background:#004080; color:white; text-align:center; padding:1rem;}
+    main {padding:1rem; max-width:600px; margin:auto;}
+    form {background:white; padding:1rem; border-radius:8px; box-shadow:0 2px 5px rgba(0,0,0,0.1);}
+    label {display:block; margin:0.5rem 0 0.2rem;}
+    input, select {width:100%; padding:0.5rem; margin-bottom:0.5rem; border:1px solid #ccc; border-radius:5px;}
+    button {background:#004080; color:white; border:none; padding:0.5rem 1rem; border-radius:5px; cursor:pointer; margin:0.2rem;}
+    .card {background:white; margin-top:1rem; padding:1rem; border-radius:8px; box-shadow:0 2px 5px rgba(0,0,0,0.1);}
+    .card h3 {margin:0; color:#004080;}
+  </style>
+</head>
+<body>
+  <header><h1>تسجيل الطالب</h1></header>
+
+  <main>
+    <!-- نموذج تسجيل الطالب -->
+    <form id="studentForm">
+      <label>رقم الطالب (ID)</label>
+      <input type="text" id="sID" required>
+
+      <label>الاسم</label>
+      <input type="text" id="sName" required>
+
+      <label>القسم</label>
+      <input type="text" id="sDept" required>
+
+      <label>البريد الإلكتروني</label>
+      <input type="email" id="sEmail" required>
+
+      <label>الهاتف</label>
+      <input type="tel" id="sPhone" required>
+
+      <label>الجنس</label>
+      <select id="sGender">
+        <option value="ذكر">ذكر</option>
+        <option value="أنثى">أنثى</option>
+      </select>
+
+      <label>تاريخ الميلاد</label>
+      <input type="date" id="sBoD" required>
+
+      <button type="button" onclick="addStudent()">إضافة</button>
+      <button type="button" onclick="showStudent()">عرض</button>
+      <button type="button" onclick="deleteStudent()">حذف</button>
+    </form>
+
+    <!-- بطاقة عرض بيانات الطالب -->
+    <div class="card" id="studentCard" style="display:none;">
+      <h3 id="cName"></h3>
+      <p><b>ID:</b> <span id="cID"></span></p>
+      <p><b>القسم:</b> <span id="cDept"></span></p>
+      <p><b>البريد:</b> <span id="cEmail"></span></p>
+      <p><b>الهاتف:</b> <span id="cPhone"></span></p>
+      <p><b>الجنس:</b> <span id="cGender"></span></p>
+      <p><b>تاريخ الميلاد:</b> <span id="cBoD"></span></p>
+    </div>
+  </main>
+
+  <footer><p>&copy; <span id="year"></span> كلية تقنية المعلومات</p></footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // إضافة طالب
+    function addStudent(){
+      const student = {
+        id: document.getElementById("sID").value,
+        name: document.getElementById("sName").value,
+        dept: document.getElementById("sDept").value,
+        email: document.getElementById("sEmail").value,
+        phone: document.getElementById("sPhone").value,
+        gender: document.getElementById("sGender").value,
+        bod: document.getElementById("sBoD").value
+      };
+      localStorage.setItem(student.id, JSON.stringify(student));
+      alert("تمت إضافة الطالب ✅");
+      document.getElementById("studentForm").reset();
+    }
+
+    // عرض بيانات الطالب
+    function showStudent(){
+      const id = document.getElementById("sID").value;
+      const data = localStorage.getItem(id);
+      if(data){
+        const student = JSON.parse(data);
+        document.getElementById("cName").textContent = student.name;
+        document.getElementById("cID").textContent = student.id;
+        document.getElementById("cDept").textContent = student.dept;
+        document.getElementById("cEmail").textContent = student.email;
+        document.getElementById("cPhone").textContent = student.phone;
+        document.getElementById("cGender").textContent = student.gender;
+        document.getElementById("cBoD").textContent = student.bod;
+        document.getElementById("studentCard").style.display = "block";
+      } else {
+        alert("لا يوجد طالب بهذا الرقم ❌");
+      }
+    }
+
+    // حذف طالب
+    function deleteStudent(){
+      const id = document.getElementById("sID").value;
+      if(localStorage.getItem(id)){
+        localStorage.removeItem(id);
+        alert("تم حذف الطالب 🗑️");
+        document.getElementById("studentCard").style.display = "none";
+      } else {
+        alert("لا يوجد طالب بهذا الرقم ❌");
+      }
+    }
+  </script>
+</body>
+</html>

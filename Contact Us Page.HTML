@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>اتصل بنا</title>
+  <style>
+    body {font-family:'Segoe UI',sans-serif; margin:0; background:#f5f7fa; color:#333;}
+    header, footer {background:#004080; color:white; text-align:center; padding:1rem;}
+    main {padding:2rem; max-width:600px; margin:auto;}
+    form {background:white; padding:1rem; border-radius:8px; box-shadow:0 2px 5px rgba(0,0,0,0.1);}
+    label {display:block; margin:0.5rem 0 0.2rem;}
+    input, textarea {width:100%; padding:0.5rem; margin-bottom:0.5rem; border:1px solid #ccc; border-radius:5px;}
+    button {background:#004080; color:white; border:none; padding:0.5rem 1rem; border-radius:5px; cursor:pointer;}
+    .map {margin-top:1rem; text-align:center;}
+    iframe {width:100%; height:250px; border:0; border-radius:8px;}
+  </style>
+</head>
+<body>
+  <header><h1>اتصل بنا</h1></header>
+
+  <main>
+    <!-- نموذج الاتصال -->
+    <form id="contactForm" onsubmit="sendMessage(event)">
+      <label>الاسم</label>
+      <input type="text" id="name" pattern="[أ-يa-zA-Z ]+" required placeholder="أدخل اسمك">
+
+      <label>البريد الإلكتروني</label>
+      <input type="email" id="email" required placeholder="example@mail.com">
+
+      <label>الرسالة</label>
+      <textarea id="message" rows="4" required placeholder="اكتب رسالتك هنا"></textarea>
+
+      <button type="submit">إرسال</button>
+    </form>
+
+    <!-- خريطة الكلية -->
+    <div class="map">
+      <h3>موقع الكلية</h3>
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2795.123456789!2d20.066!3d32.119!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x13a8e123456789%3A0xabcdef123456789!2sUniversity%20of%20Benghazi!5e0!3m2!1sen!2sly!4v1234567890" allowfullscreen="" loading="lazy"></iframe>
+    </div>
+  </main>
+
+  <footer><p>&copy; <span id="year"></span> كلية تقنية المعلومات</p></footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    function sendMessage(e){
+      e.preventDefault(); // منع إعادة تحميل الصفحة
+      alert("تم الإرسال ✅");
+      document.getElementById("contactForm").reset();
+    }
+  </script>
+</body>
+</html>

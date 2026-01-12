@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>صفحة القسم</title>
+  <style>
+    body {font-family:'Segoe UI',sans-serif; margin:0; background:#f5f7fa; color:#333;}
+    header, footer {background:#004080; color:white; text-align:center; padding:1rem;}
+    main {padding:1rem; max-width:600px; margin:auto;}
+    form {background:white; padding:1rem; border-radius:8px; box-shadow:0 2px 5px rgba(0,0,0,0.1);}
+    label {display:block; margin:0.5rem 0 0.2rem;}
+    input {width:100%; padding:0.5rem; margin-bottom:0.5rem; border:1px solid #ccc; border-radius:5px;}
+    button {background:#004080; color:white; border:none; padding:0.5rem 1rem; border-radius:5px; cursor:pointer;}
+    .card {background:white; margin-top:1rem; padding:1rem; border-radius:8px; box-shadow:0 2px 5px rgba(0,0,0,0.1);}
+    .card h3 {margin:0; color:#004080;}
+  </style>
+</head>
+<body>
+  <header><h1>بيانات القسم</h1></header>
+
+  <main>
+    <!-- نموذج إدخال بيانات القسم -->
+    <form id="deptForm">
+      <label>رقم القسم (ID)</label>
+      <input type="text" id="deptID" required>
+
+      <label>اسم القسم بالعربية</label>
+      <input type="text" id="deptArb" required>
+
+      <label>اسم القسم بالإنجليزية</label>
+      <input type="text" id="deptEn" required>
+
+      <label>اسم رئيس القسم</label>
+      <input type="text" id="deptHead" required>
+
+      <label>عدد الساعات</label>
+      <input type="number" id="deptCredits" required>
+
+      <button type="button" onclick="saveDept()">حفظ</button>
+    </form>
+
+    <!-- عرض بيانات القسم -->
+    <div class="card" id="deptCard" style="display:none;">
+      <h3 id="cName"></h3>
+      <p><b>ID:</b> <span id="cID"></span></p>
+      <p><b>الاسم بالإنجليزية:</b> <span id="cEn"></span></p>
+      <p><b>رئيس القسم:</b> <span id="cHead"></span></p>
+      <p><b>عدد الساعات:</b> <span id="cCredits"></span></p>
+    </div>
+  </main>
+
+  <footer><p>&copy; <span id="year"></span> كلية تقنية المعلومات</p></footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    function saveDept(){
+      // جلب القيم من النموذج
+      const id = document.getElementById("deptID").value;
+      const arb = document.getElementById("deptArb").value;
+      const en = document.getElementById("deptEn").value;
+      const head = document.getElementById("deptHead").value;
+      const credits = document.getElementById("deptCredits").value;
+
+      // عرض البيانات في البطاقة
+      document.getElementById("cName").textContent = arb;
+      document.getElementById("cID").textContent = id;
+      document.getElementById("cEn").textContent = en;
+      document.getElementById("cHead").textContent = head;
+      document.getElementById("cCredits").textContent = credits;
+
+      document.getElementById("deptCard").style.display = "block";
+    }
+  </script>
+</body>
+</html>

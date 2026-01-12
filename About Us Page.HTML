@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>من نحن</title>
+  <style>
+    body {font-family:'Segoe UI',sans-serif; margin:0; background:#f5f7fa; color:#333;}
+    header, footer {background:#004080; color:white; text-align:center; padding:1rem;}
+    main {padding:2rem; max-width:800px; margin:auto;}
+    section {margin-bottom:2rem;}
+    article {background:white; padding:1rem; border-radius:8px; box-shadow:0 2px 5px rgba(0,0,0,0.1);}
+    figure {text-align:center;}
+    figure img {max-width:150px; border-radius:50%;}
+    h2 {color:#004080;}
+  </style>
+</head>
+<body>
+  <header><h1>من نحن</h1></header>
+
+  <main>
+    <section>
+      <article>
+        <h2>كلية تقنية المعلومات</h2>
+        <p>تأسست كلية تقنية المعلومات بجامعة بنغازي بهدف إعداد كوادر متخصصة في مجالات البرمجة، الشبكات، وأمن المعلومات، وتوفير بيئة تعليمية حديثة تدعم الابتكار والبحث العلمي.</p>
+      </article>
+    </section>
+
+    <section>
+      <article>
+        <h2>رؤيتنا</h2>
+        <p>أن نكون مركزًا رائدًا في التعليم التقني والرقمي، ونساهم في تطوير المجتمع من خلال المعرفة والمهارات.</p>
+      </article>
+    </section>
+
+    <section>
+      <article>
+        <h2>رسالتنا</h2>
+        <p>تقديم تعليم عالي الجودة، وتشجيع الطلاب على الإبداع، وربط الدراسة الأكاديمية بالواقع العملي.</p>
+      </article>
+    </section>
+
+    <figure>
+      <img src=".png" alt="شعار الكلية">
+      <figcaption>شعار كلية تقنية المعلومات</figcaption>
+    </figure>
+  </main>
+
+  <footer><p>&copy; <span id="year"></span> كلية تقنية المعلومات</p></footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

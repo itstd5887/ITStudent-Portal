@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>صفحة المعلمين</title>
+  <style>
+    body {font-family:'Segoe UI',sans-serif; margin:0; background:#f5f7fa; color:#333;}
+    header, footer {background:#004080; color:white; text-align:center; padding:1rem;}
+    main {padding:1rem; max-width:600px; margin:auto;}
+    form {background:white; padding:1rem; border-radius:8px; box-shadow:0 2px 5px rgba(0,0,0,0.1);}
+    label {display:block; margin:0.5rem 0 0.2rem;}
+    input {width:100%; padding:0.5rem; margin-bottom:0.5rem; border:1px solid #ccc; border-radius:5px;}
+    button {background:#004080; color:white; border:none; padding:0.5rem 1rem; border-radius:5px; cursor:pointer;}
+    .card {background:white; margin-top:1rem; padding:1rem; border-radius:8px; box-shadow:0 2px 5px rgba(0,0,0,0.1);}
+    .card h3 {margin:0; color:#004080;}
+  </style>
+</head>
+<body>
+  <header><h1>بيانات المعلمين</h1></header>
+
+  <main>
+    <!-- نموذج إدخال بيانات المعلم -->
+    <form id="teacherForm">
+      <label>رقم المعلم</label>
+      <input type="text" id="tID" required>
+
+      <label>الاسم بالعربية</label>
+      <input type="text" id="tArb" required>
+
+      <label>الاسم بالإنجليزية</label>
+      <input type="text" id="tEn" required>
+
+      <label>اللقب</label>
+      <input type="text" id="tPrefix" required>
+
+      <label>الدرجة العلمية</label>
+      <input type="text" id="tDegree" required>
+
+      <button type="button" onclick="saveTeacher()">حفظ</button>
+    </form>
+
+    <!-- بطاقة عرض بيانات المعلم -->
+    <div class="card" id="teacherCard" style="display:none;">
+      <h3 id="cArb"></h3>
+      <p><b>رقم المعلم:</b> <span id="cID"></span></p>
+      <p><b>الاسم بالإنجليزية:</b> <span id="cEn"></span></p>
+      <p><b>اللقب:</b> <span id="cPrefix"></span></p>
+      <p><b>الدرجة العلمية:</b> <span id="cDegree"></span></p>
+    </div>
+  </main>
+
+  <footer><p>&copy; <span id="year"></span> كلية تقنية المعلومات</p></footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    function saveTeacher(){
+      // جلب القيم من النموذج
+      const id = document.getElementById("tID").value;
+      const arb = document.getElementById("tArb").value;
+      const en = document.getElementById("tEn").value;
+      const prefix = document.getElementById("tPrefix").value;
+      const degree = document.getElementById("tDegree").value;
+
+      // عرض البيانات في البطاقة
+      document.getElementById("cArb").textContent = arb;
+      document.getElementById("cID").textContent = id;
+      document.getElementById("cEn").textContent = en;
+      document.getElementById("cPrefix").textContent = prefix;
+      document.getElementById("cDegree").textContent = degree;
+
+      document.getElementById("teacherCard").style.display = "block";
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>الأقسام</title>
+  <style>
+    body {font-family: 'Segoe UI', sans-serif; margin:0; background:#f5f7fa;}
+    header, footer {background:#004080; color:white; text-align:center; padding:1rem;}
+    .grid {display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:1rem; padding:1rem;}
+    .card {background:white; border-radius:8px; box-shadow:0 2px 5px rgba(0,0,0,0.1); padding:1rem; position:relative;}
+    .card h3 {margin:0; color:#004080;}
+    .card small {color:gray;}
+    .menu {position:absolute; top:10px; left:10px; cursor:pointer;}
+    .options {display:none; position:absolute; top:30px; left:10px; background:#fff; border:1px solid #ccc; border-radius:5px;}
+    .options button {display:block; background:none; border:none; padding:0.3rem; cursor:pointer; width:100%; text-align:right;}
+  </style>
+</head>
+<body>
+  <header><h1>الأقسام</h1></header>
+
+  <main>
+    <div class="grid">
+      <!-- قسم 1 -->
+      <div class="card" id="dep1">
+        <div class="menu" onclick="toggleOptions('opt1')">⋮</div>
+        <div class="options" id="opt1">
+          <button onclick="editDept('dep1')">تعديل القسم</button>
+          <button onclick="alert('عرض المعلمين')">المعلمين</button>
+          <button onclick="alert('عرض المقررات')">المقررات</button>
+        </div>
+        <h3>قسم علوم الحاسوب</h3>
+        <small>عدد الطلاب: 120</small>
+        <p>يعلّم أساسيات الحوسبة والخوارزميات والأنظمة </p>
+      </div>
+
+      <!-- قسم 2 -->
+      <div class="card" id="dep2">
+        <div class="menu" onclick="toggleOptions('opt2')">⋮</div>
+        <div class="options" id="opt2">
+          <button onclick="editDept('dep2')">تعديل القسم</button>
+          <button onclick="alert('عرض المعلمين')">المعلمين</button>
+          <button onclick="alert('عرض المقررات')">المقررات</button>
+        </div>
+        <h3>قسم هندسة البرمجيات</h3>
+        <small>عدد الطلاب: 90</small>
+        <p>علّم كيفية بناء وإدارة البرمجيات بكفاءة </p>
+      </div>
+    </div>
+  </main>
+
+  <footer><p>&copy; <span id="year"></span> كلية تقنية المعلومات</p></footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    function toggleOptions(id){ 
+      const opt=document.getElementById(id);
+      opt.style.display = opt.style.display==="block" ? "none":"block";
+    }
+    function editDept(depId){
+      alert("تعديل بيانات " + document.getElementById(depId).querySelector("h3").textContent);
+    }
+  </script>
+</body>
+</html>

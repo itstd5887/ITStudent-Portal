@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title >نظام كلية تقنية المعلومات</title>
+  <style>
+    :root {
+      --bg-color: #f9f9f9;
+      --text-color: #222;
+      --header-bg: #004080;
+      --footer-bg: #004080;
+    }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      transition: all 0.3s ease;
+    }
+    header, footer {
+      background-color: var(--header-bg);
+      color: white;
+      padding: 1rem;
+      text-align: center;
+    }
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      background-color: #e0e0e0;
+      padding: 0.5rem;
+    }
+    nav a {
+      text-decoration: none;
+      color: #004080;
+      font-weight: bold;
+    }
+    .theme-toggle {
+      position: fixed;
+      top: 1rem;
+      left: 1rem;
+      padding: 0.5rem 1rem;
+      background-color: #004080;
+      color: white;
+      border: none;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+    footer {
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+  <button class="theme-toggle" onclick="toggleTheme()">تبديل الوضع</button>
+
+  <header>
+    <h1>كلية تقنية المعلومات</h1>
+    <img src=".png" alt="شعار الكلية" width="400">
+    
+    
+    
+  </header>
+
+  <nav>
+    <a href="Home Page.HTML">الرئيسية</a>
+    <a href="College Activities.html">أنشطة الكلية</a>
+    <a href="Departments Page.HTML">الأقسام</a>
+    <a href="Department Page.HTML">القسم</a>
+    <a href="Teachers Page.HTML">المعلمين</a>
+    <a href="Courses Page.HTML">المقررات</a>
+    <a href="About Us Page.HTML">من نحن</a>
+    <a href="Contact Us Page.HTML">اتصل بنا</a>
+    <a href="Student Register Page.HTML">تسجيل طالب</a>
+    <a href="Login Page.HTML">تسجيل الدخول </a>
+    <a href="Student Profile Page.HTML"> الملف الشخصي</a>
+  </nav>
+
+  <main style="text-align:center; padding:2rem;">
+    <h2>مرحبًا بكم في نظام الكلية</h2>
+    <p>نظام إلكتروني شامل لإدارة معلومات الكلية والطلاب.</p>
+  </main>
+
+  <footer>
+    <p>جميع الحقوق محفوظة &copy; <span id="year"></span> كلية تقنية المعلومات</p>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    function toggleTheme() {
+      const root = document.documentElement;
+      if (root.style.getPropertyValue('--bg-color') === '#f9f9f9') {
+        root.style.setProperty('--bg-color', '#1e1e1e');
+        root.style.setProperty('--text-color', '#f9f9f9');
+      } else {
+        root.style.setProperty('--bg-color', '#f9f9f9');
+        root.style.setProperty('--text-color', '#222');
+      }
+    }
+  </script>
+</body>
+</html>

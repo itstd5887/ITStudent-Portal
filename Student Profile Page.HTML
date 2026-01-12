@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>الملف الشخصي للطالب</title>
+  <style>
+    body {font-family:'Segoe UI',sans-serif; margin:0; background:#f5f7fa; color:#333;}
+    header, footer {background:#004080; color:white; text-align:center; padding:1rem;}
+    main {padding:2rem; max-width:600px; margin:auto;}
+    .profile {background:white; padding:1.5rem; border-radius:10px; box-shadow:0 2px 5px rgba(0,0,0,0.1); text-align:center;}
+    .profile img {width:120px; height:120px; border-radius:50%; margin-bottom:1rem;}
+    .profile h2 {margin:0; color:#004080;}
+    .profile p {margin:0.3rem 0;}
+  </style>
+</head>
+<body>
+  <header><h1>الملف الشخصي للطالب</h1></header>
+
+  <main>
+    <div class="profile">
+      <img src="مجهول.png" alt="صورة الطالب">
+      <h2 id="sName">اسم الطالب</h2>
+      <p><b>رقم الطالب:</b> <span id="sID">12345</span></p>
+      <p><b>القسم:</b> <span id="sDept">قسم البرمجة</span></p>
+      <p><b>البريد الإلكتروني:</b> <span id="sEmail">student@mail.com</span></p>
+      <p><b>الهاتف:</b> <span id="sPhone">+218912345678</span></p>
+      <p><b>الجنس:</b> <span id="sGender">ذكر</span></p>
+      <p><b>تاريخ الميلاد:</b> <span id="sBoD">2003-05-12</span></p>
+    </div>
+  </main>
+
+  <footer><p>&copy; <span id="year"></span> كلية تقنية المعلومات</p></footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // مثال: جلب بيانات الطالب من LocalStorage
+    const id = "12345"; // رقم الطالب
+    const data = localStorage.getItem(id);
+    if(data){
+      const student = JSON.parse(data);
+      document.getElementById("sName").textContent = student.name;
+      document.getElementById("sID").textContent = student.id;
+      document.getElementById("sDept").textContent = student.dept;
+      document.getElementById("sEmail").textContent = student.email;
+      document.getElementById("sPhone").textContent = student.phone;
+      document.getElementById("sGender").textContent = student.gender;
+      document.getElementById("sBoD").textContent = student.bod;
+    }
+  </script>
+</body>
+</html>
